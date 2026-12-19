@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Passcode Press — Community Meetup Promo Card Sheets</title>
+  <meta name="description" content="Create double-sided printable promo code card sheets with pre-filled Pokémon GO Web Store QR codes. 100% local in your browser.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+  <style id="dynamicPrintStyle"></style>
+</head>
+<body>
+  <div class="app-frame">
+    <!-- Left Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="Workspace navigation">
+      <div class="brand">
+        <!-- Custom PokéStop + Crop-Mark Monogram -->
+        <svg class="brand-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 8V5h3M20 8V5h-3M4 16v3h3M20 16v3h-3"/>
+          <circle cx="12" cy="12" r="5"/>
+          <circle cx="12" cy="12" r="1.8" fill="currentColor" stroke="none"/>
+          <line x1="7" y1="12" x2="10.2" y2="12"/>
+          <line x1="13.8" y1="12" x2="17" y2="12"/>
+        </svg>
+        <div class="brand-text">
+          <div class="brand-name">Passcode Press</div>
+          <div class="brand-scope">Meetup card maker</div>
+        </div>
+        <button type="button" class="btn quiet sidebar-close" id="sidebarClose" aria-label="Close navigation menu">Close</button>
+      </div>
+
+      <div class="nav-group-label">Workspace</div>
+      <nav class="nav-list">
+        <button type="button" class="nav-btn" data-view="builder" aria-current="page">
+          <span class="nav-btn-left">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7" rx="1"/>
+              <rect x="14" y="3" width="7" height="7" rx="1"/>
+              <rect x="3" y="14" width="7" height="7" rx="1"/>
+              <rect x="14" y="14" width="7" height="7" rx="1"/>
+            </svg>
+            <span>Sheet builder</span>
+          </span>
+        </button>
+
+        <button type="button" class="nav-btn" data-view="verify">
+          <span class="nav-btn-left">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 11l3 3L22 4"/>
+              <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+            </svg>
+            <span>Code verification</span>
+          </span>
+          <span class="nav-count" id="dupNavBadge" hidden>0 dup</span>
+        </button>
+
+        <button type="button" class="nav-btn" data-view="guide">
+          <span class="nav-btn-left">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 6 2 18 2 18 9"/>
+              <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+              <rect x="6" y="14" width="12" height="8"/>
+            </svg>
+            <span>Print shop guide</span>
+          </span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        100% client-side in your browser. Unredeemed passcodes and images never upload to any server.
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="main-col">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="btn quiet menu-toggle" id="menuToggle" aria-label="Open navigation menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6"/>
+              <line x1="3" y1="12" x2="21" y2="12"/>
+              <line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
+            <span>Menu</span>
+          </button>
+          <div class="context-crumb" id="crumbSummary">
+            <strong>US Letter</strong> · 18 cards/sheet (3 × 6 spaced)
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <button type="button" class="btn" id="btnPrintDirect">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 6 2 18 2 18 9"/>
+              <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+              <rect x="6" y="14" width="12" height="8"/>
+            </svg>
+            <span class="hide-xs">Print directly</span>
+          </button>
+          <button type="button" class="btn primary" id="btnDownloadPdf">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            <span>Download PDF</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="work-sheet">
+        <!-- VIEW 1: SHEET BUILDER -->
+        <section class="view-pane" id="view-builder" aria-labelledby="mainHeading">
+          <div class="title-row">
+            <div>
+              <h1 id="mainHeading">Print sheet builder</h1>
+              <p class="title-sub" id="builderSubline">
+                18 unique passcodes across 1 duplex sheet (2 PDF pages). Click any card on the proof to test its pre-filled redemption URL.
+              </p>
+            </div>
+            <div class="title-tools">
+              <button type="button" class="btn quiet" id="btnLoadSample">Load sample batch</button>
+              <button type="button" class="btn quiet" id="btnClearCodes">Clear codes</button>
+            </div>
+          </div>
+
+          <!-- Divided KPI Batch Strip -->
+          <div class="kpis" role="region" aria-label="Batch summary">
+            <div class="kpi">
+              <div class="kpi-label">Unique passcodes</div>
+              <div class="kpi-value lead num" id="kpiUnique">18</div>
+              <div class="kpi-meta" id="kpiTotalSub">18 lines parsed</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">Duplex cardstock sheets</div>
+              <div class="kpi-value num" id="kpiSheets">1</div>
+              <div class="kpi-meta" id="kpiPagesSub">2 PDF pages (Front + Back)</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">Last sheet fill</div>
+              <div class="kpi-value num" id="kpiFill">18 <small>/ 18</small></div>
+              <div class="kpi-meta">
+                <div class="fill-track" aria-hidden="true">
+                  <div class="fill-bar" id="kpiFillBar" style="width: 100%"></div>
+                </div>
+              </div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">Duplicate check</div>
+              <div class="kpi-value num" id="kpiDupCount">0</div>
+              <div class="kpi-meta" id="kpiDupStatus">
+                <span class="pill pos">All unique</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Main 2-Col Builder Grid -->
+          <div class="builder-grid">
+            <!-- Left Controls Column -->
+            <div class="controls-col">
+              <!-- 1. Front Card Image -->
+              <section class="panel" aria-labelledby="artPanelTitle">
+                <div class="panel-head">
+                  <h2 id="artPanelTitle">Front card artwork</h2>
+                  <span class="panel-meta" id="artFileName">Sample postcard</span>
+                </div>
+
+                <div class="artwork-row">
+                  <div class="art-thumb-frame" id="artThumbFrame" data-fit="cover">
+                    <img id="artThumbImg" src="" alt="Current front card artwork preview">
+                  </div>
+
+                  <div class="dropzone" id="dropzone">
+                    <div class="dropzone-title">Drop meetup postcard image here</div>
+                    <div class="dropzone-hint">PNG, JPG, WebP, or SVG · Embedded at 350 DPI in PDF</div>
+                    <div>
+                      <input type="file" id="fileInputImage" accept="image/*" hidden>
+                      <button type="button" class="btn quiet" id="btnChooseImage">Choose image…</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="art-controls">
+                  <div class="segmented" role="group" aria-label="Artwork crop mode">
+                    <button type="button" id="fitCoverBtn" aria-pressed="true">Fill card</button>
+                    <button type="button" id="fitContainBtn" aria-pressed="false">Fit whole image</button>
+                  </div>
+
+                  <div class="zoom-control">
+                    <label for="imageZoomRange">Zoom</label>
+                    <input type="range" id="imageZoomRange" min="100" max="180" step="5" value="100">
+                    <span class="num" id="imageZoomLabel">100%</span>
+                  </div>
+                </div>
+              </section>
+
+              <!-- 2. Passcode List Input -->
+              <section class="panel" aria-labelledby="codesPanelTitle">
+                <div class="panel-head">
+                  <h2 id="codesPanelTitle">Passcodes (one per line)</h2>
+                  <div>
+                    <input type="file" id="fileInputCsv" accept=".txt,.csv,.tsv,text/plain,text/csv" hidden>
+                    <button type="button" class="btn quiet" id="btnImportCsv">Import CSV / TXT</button>
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label for="codesTextarea">Paste promo codes or Web Store links</label>
+                  <textarea
+                    id="codesTextarea"
+                    class="code-textarea"
+                    spellcheck="false"
+                    aria-describedby="codesFormatHint"
+                    placeholder="K7Q9M2P4X8W3R&#10;N4T8V6H2J9L5C&#10;R9W3B7F5M2Q8K"
+                  ></textarea>
+                  <div class="field-hint" id="codesFormatHint">
+                    Each QR links directly to <code>store.pokemongo.com/offer-redemption?passcode=CODE</code>
+                  </div>
+                </div>
+
+                <div class="codes-footer">
+                  <span class="num" id="codesLineSummary">18 cards · 1 sheet (18 per sheet)</span>
+                  <button type="button" class="text-action" id="btnDedupeInline" hidden>Remove duplicate codes</button>
+                </div>
+              </section>
+
+              <!-- 3. Back Card & Sheet Layout Options -->
+              <section class="panel" aria-labelledby="layoutPanelTitle">
+                <div class="panel-head">
+                  <h2 id="layoutPanelTitle">Back layout and paper</h2>
+                  <span class="panel-meta">Duplex mirrored</span>
+                </div>
+
+                <div class="field-stack">
+                  <div class="field-row-2">
+                    <div class="field">
+                      <label for="selectPaper">Paper size</label>
+                      <select id="selectPaper" class="input">
+                        <option value="letter">US Letter (8.5 × 11 in)</option>
+                        <option value="a4">A4 (210 × 297 mm)</option>
+                      </select>
+                    </div>
+
+                    <div class="field">
+                      <label for="selectGrid">Card grid</label>
+                      <select id="selectGrid" class="input">
+                        <option value="3x6-spaced">18 / sheet · 3 × 6 spaced (Canva)</option>
+                        <option value="3x6-flush">18 / sheet · 3 × 6 flush guillotine</option>
+                        <option value="2x5-avery">10 / sheet · 2 × 5 (3.5 × 2 in / Avery)</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="field">
+                    <label for="inputBackText">Back instruction message</label>
+                    <input
+                      type="text"
+                      id="inputBackText"
+                      class="input"
+                      maxlength="140"
+                      value="Scan this QR code to redeem automatically, or enter code:"
+                    >
+                  </div>
+
+                  <div class="field-row-2">
+                    <div class="field">
+                      <label for="selectCutGuides">Cut guides</label>
+                      <select id="selectCutGuides" class="input">
+                        <option value="crop-marks">Outer crop marks (Print shop)</option>
+                        <option value="scissor-lines">Back-side scissor lines</option>
+                        <option value="none">No cut guides</option>
+                      </select>
+                    </div>
+
+                    <div class="field">
+                      <label for="selectPageOrder">PDF page order</label>
+                      <select id="selectPageOrder" class="input">
+                        <option value="duplex">Alternating Front &amp; Back (Duplex)</option>
+                        <option value="single-front">1 Front master + all Backs</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="switch-list">
+                    <div class="switch-row">
+                      <div class="switch-copy">
+                        <div class="switch-title">Show printed code on card back</div>
+                        <div class="switch-desc">Prints the code in bold monospace under the instruction text</div>
+                      </div>
+                      <input type="checkbox" id="switchShowCode" class="switch" checked aria-label="Show printed code on card back">
+                    </div>
+
+                    <div class="switch-row">
+                      <div class="switch-copy">
+                        <div class="switch-title">Fill unused fronts on partial last sheet</div>
+                        <div class="switch-desc">Leave off so only cards with codes print front artwork</div>
+                      </div>
+                      <input type="checkbox" id="switchFillFronts" class="switch" aria-label="Fill unused fronts on partial last sheet">
+                    </div>
+                  </div>
+                </div>
+              </section>
+            </div>
+
+            <!-- Right Sticky Sheet Proof Column -->
+            <div class="proof-col">
+              <section class="panel" aria-label="Physical sheet proof">
+                <div class="proof-toolbar">
+                  <div class="tabs" role="tablist" aria-label="Sheet side view">
+                    <button type="button" class="tab-btn" role="tab" id="tabBack" aria-selected="true">Back sheet (QR + Codes)</button>
+                    <button type="button" class="tab-btn" role="tab" id="tabFront" aria-selected="false">Front sheet (Artwork)</button>
+                    <button type="button" class="tab-btn" role="tab" id="tabXray" aria-selected="false">Duplex X-Ray</button>
+                  </div>
+
+                  <div class="pager">
+                    <button type="button" class="btn quiet" id="btnPrevSheet" aria-label="Previous sheet">Prev</button>
+                    <span class="num" id="sheetPagerLabel">Sheet 1 of 1</span>
+                    <button type="button" class="btn quiet" id="btnNextSheet" aria-label="Next sheet">Next</button>
+                  </div>
+                </div>
+
+                <div class="proof-mat">
+                  <div class="paper-stage" id="paperStage"></div>
+                </div>
+
+                <div class="card-inspector">
+                  <div class="inspector-info">
+                    <div class="inspector-title" id="inspectorSlotLabel">Selected card · Sheet 1, Row 1</div>
+                    <div class="inspector-url" id="inspectorUrlText">https://store.pokemongo.com/offer-redemption?passcode=K7Q9M2P4X8W3R</div>
+                  </div>
+                  <div class="inspector-actions">
+                    <button type="button" class="btn quiet" id="btnZoomCardQr">Scan QR</button>
+                    <button type="button" class="btn quiet" id="btnCopyCardUrl">Copy link</button>
+                    <a href="https://store.pokemongo.com/offer-redemption" target="_blank" rel="noopener noreferrer" class="btn quiet" id="btnTestCardUrl">Open store</a>
+                  </div>
+                </div>
+              </section>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 2: CODE VERIFICATION TABLE -->
+        <section class="view-pane" id="view-verify" hidden aria-labelledby="verifyHeading">
+          <div class="title-row">
+            <div>
+              <h2 id="verifyHeading" style="font-size: var(--fs-title); font-weight: 600; line-height: 28px;">Code verification</h2>
+              <p class="title-sub">
+                Inspect every parsed passcode, its Front and Back sheet coordinates, duplicate checks, and live QR redemption URL before printing.
+              </p>
+            </div>
+            <div class="title-tools">
+              <button type="button" class="btn quiet" id="btnDedupeVerify" hidden>Remove duplicates</button>
+            </div>
+          </div>
+
+          <div class="table-toolbar">
+            <label for="verifySearchInput" class="panel-meta">Filter codes or sheets</label>
+            <input type="search" id="verifySearchInput" class="search-input" placeholder="Search passcode or Sheet 1…">
+            <span class="panel-meta num" id="verifyCountSummary">18 of 18 cards shown</span>
+          </div>
+
+          <div class="table-wrap" id="verifyTableWrap">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width: 56px;">#</th>
+                  <th>Passcode</th>
+                  <th>Sheet &amp; Duplex Slot</th>
+                  <th>Status</th>
+                  <th class="n">Verify</th>
+                </tr>
+              </thead>
+              <tbody id="verifyTableBody"></tbody>
+            </table>
+          </div>
+          <div class="empty-box" id="verifyEmptyState" hidden>No passcodes entered yet.</div>
+        </section>
+
+        <!-- VIEW 3: PRINT SHOP GUIDE & CALIBRATION -->
+        <section class="view-pane" id="view-guide" hidden aria-labelledby="guideHeading">
+          <div class="title-row">
+            <div>
+              <h2 id="guideHeading" style="font-size: var(--fs-title); font-weight: 600; line-height: 28px;">Print shop guide and duplex alignment</h2>
+              <p class="title-sub">
+                Hand these specifications to a local print shop (FedEx Office, Staples, local press) or adjust back-side registration for home duplex printers.
+              </p>
+            </div>
+          </div>
+
+          <div class="settings-rows">
+            <div class="settings-section">
+              <div class="settings-label">
+                <h2>Current job specifications</h2>
+                <p>Share these settings with the print counter along with your downloaded PDF so the front artwork and back QR grid stay registered at 100% physical scale.</p>
+              </div>
+              <div class="settings-well">
+                <div class="spec-list">
+                  <div class="spec-row">
+                    <span class="spec-key">Paper stock</span>
+                    <span class="spec-val" id="specPaper">US Letter (8.5 × 11 in)</span>
+                  </div>
+                  <div class="spec-row">
+                    <span class="spec-key">Recommended weight</span>
+                    <span class="spec-val">80–110 lb Cover (215–300 gsm) uncoated or matte</span>
+                  </div>
+                  <div class="spec-row">
+                    <span class="spec-key">Imposition grid</span>
+                    <span class="spec-val num" id="specGrid">18 cards per sheet (3 cols × 6 rows)</span>
+                  </div>
+                  <div class="spec-row">
+                    <span class="spec-key">Trimmed card size</span>
+                    <span class="spec-val num" id="specCardSize">2.48 × 1.58 in (62.9 × 40.2 mm)</span>
+                  </div>
+                  <div class="spec-row">
+                    <span class="spec-key">Total pages</span>
+                    <span class="spec-val num" id="specPages">2 PDF pages (1 physical cardstock sheet)</span>
+                  </div>
+                  <div class="spec-row">
+                    <span class="spec-key">Scaling &amp; duplex mode</span>
+                    <span class="spec-val" id="specDuplexFlip">Print on both sides · Flip on Long Edge (100% Actual Size)</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="settings-section">
+              <div class="settings-label">
+                <h2>Home printer duplex nudge</h2>
+                <p>Commercial print shops need 0 mm offset. If your home inkjet or laser duplexer shifts the back side slightly, nudge the back grid in millimeters and check Duplex X-Ray.</p>
+              </div>
+              <div class="settings-well">
+                <div class="field-row-2">
+                  <div class="field">
+                    <label for="inputNudgeX">Horizontal back shift (mm)</label>
+                    <input type="number" id="inputNudgeX" class="input num" min="-8" max="8" step="0.5" value="0">
+                    <span class="field-hint">Positive shifts right, negative shifts left</span>
+                  </div>
+                  <div class="field">
+                    <label for="inputNudgeY">Vertical back shift (mm)</label>
+                    <input type="number" id="inputNudgeY" class="input num" min="-8" max="8" step="0.5" value="0">
+                    <span class="field-hint">Positive shifts down, negative shifts up</span>
+                  </div>
+                </div>
+                <div style="margin-top: 14px;">
+                  <button type="button" class="btn quiet" id="btnResetNudge">Reset offset to 0 mm</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Quick-Scan QR Test Dialog -->
+  <dialog class="qr-dialog" id="qrDialog" aria-labelledby="qrDialogTitle">
+    <div class="panel-head" style="margin-bottom: 6px;">
+      <h2 id="qrDialogTitle">Scan test with phone camera</h2>
+      <button type="button" class="btn quiet" id="btnCloseQrDialog">Close</button>
+    </div>
+    <p class="field-hint">Passcode: <code class="mono" id="qrDialogCode">K7Q9M2P4X8W3R</code></p>
+    <div class="qr-dialog-svg" id="qrDialogSvgWrap"></div>
+    <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px;">
+      <span class="field-hint">Opens Pokémon GO Web Store with code filled</span>
+      <a href="https://store.pokemongo.com/offer-redemption" target="_blank" rel="noopener noreferrer" class="btn quiet" id="qrDialogLink">Open link</a>
+    </div>
+  </dialog>
+
+  <!-- Dedicated Direct-Print Sheet Container -->
+  <div id="printRoot" aria-hidden="true"></div>
+
+  <!-- Status Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
